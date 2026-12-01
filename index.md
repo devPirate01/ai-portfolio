@@ -121,8 +121,18 @@ Inference Performance (AMD RX 6900 XT @ 4-bit QLoRA):
         <button onclick="showMedia('viewer-dome', 1)">Code</button>
       </div>
       <div class="viewer-slides">
-        <div class="slide active">
-          <img src="{{ '/assets/images/dome-hero.jpg' | relative_url }}" alt="360° dome projection interface for CULTVR Lab" loading="lazy" />
+        <div class="slide slide--video active">
+          <div class="video-embed fitvidsignore">
+            <iframe
+              src="https://www.youtube.com/embed/2LeiGpISJ8o?rel=0"
+              title="360° dome projection interface demo for CULTVR Lab"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
         </div>
         <div class="slide">
 {% highlight csharp %}
@@ -393,8 +403,16 @@ function showMedia(viewerId, index) {
   });
   
   slides.forEach((slide, i) => {
-    if (i === index) slide.classList.add('active');
-    else slide.classList.remove('active');
+    if (i === index) {
+      slide.classList.add('active');
+    } else {
+      if (slide.classList.contains('active')) {
+        slide.querySelectorAll('iframe').forEach(iframe => {
+          iframe.src = iframe.src;
+        });
+      }
+      slide.classList.remove('active');
+    }
   });
 }
 
@@ -441,7 +459,7 @@ function closeMediaModal(event) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.viewer-slides .slide').forEach(slide => {
+  document.querySelectorAll('.viewer-slides .slide:not(.slide--video)').forEach(slide => {
     slide.addEventListener('click', (e) => {
       // Ignore click if user is selecting text
       if (window.getSelection && window.getSelection().toString().length > 0) return;
